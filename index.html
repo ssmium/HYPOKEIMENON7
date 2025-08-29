@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HYPOKEIMENON – Deep Blue (Single‑file HTML)</title>
+  <style>
+    :root {
+      --deep: #001A33;
+      --deep2: #00264D;
+      --light: #3399FF;
+      --text: #111111;
+      --text-sub: #333333;
+      --bg: #FFFFFF;
+      --bg-soft: #F5F7FA;
+      --border: #E6EDF5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--text); background: var(--bg); }
+    html { scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: rgba(255,255,255,0.9); border-bottom: 1px solid var(--border); }
+    header .row { display:flex; align-items:center; justify-content:space-between; padding: 12px 0; }
+    .brand { display:flex; align-items:center; gap: 10px; cursor:pointer; }
+    .brand .logo { width: 32px; height: 32px; border-radius: 8px; display:grid; place-items:center; color:#fff; background: var(--deep2); font-weight: 700; font-size: 12px; }
+    nav { display: none; gap: 24px; }
+    nav button { background: none; border: 0; padding: 4px 0; font-size: 14px; color: var(--text-sub); cursor: pointer; }
+    @media (min-width: 768px) { nav { display:flex; } }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    h2 { font-size: 28px; font-weight: 800; margin: 0; }
+    p { line-height: 1.7; }
+    .card { background:#fff; border: 1px solid var(--border); border-radius: 16px; }
+
+    /* Hero */
+    .hero { position: relative; height: 76vh; min-height: 520px; background: var(--deep); overflow: hidden; }
+    .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .hero .overlay { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35) 40%, rgba(0,0,0,.25)); }
+    .hero .content { position:relative; z-index: 1; height:100%; display:flex; align-items:center; }
+    .hero .content .inner { color:#fff; max-width: 680px; }
+    .btn { display:inline-block; padding: 12px 20px; border:1px solid var(--light); background: var(--light); color:#fff; border-radius: 999px; font-size:14px; font-weight:700; cursor:pointer; }
+
+    /* About – bubbles */
+    .bubbles { position:relative; height: 280px; margin-top: 24px; }
+    .dot { position:absolute; width:8px; height:8px; border-radius:50%; background:#E9F0FA; }
+    .circle { position:absolute; display:grid; place-items:center; color:#fff; border-radius:50%; box-shadow: 0 14px 30px rgba(0,26,51,.25); font-weight:700; }
+
+    /* Office gallery */
+    .grid { display:grid; gap: 16px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gallery img { width:100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+    /* Services */
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .service { padding: 24px; }
+    .service:hover { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .service .subtitle { color:#64748b; font-size: 13px; }
+    .service .title { margin-top:4px; font-size: 20px; font-weight: 800; }
+    .service p { color: var(--text-sub); font-size: 14px; }
+
+    /* News */
+    .news-thumb { height: 160px; background-size: cover; background-position: center; }
+    .news-item .meta { color:#64748b; font-size: 13px; }
+    .news-item .title { font-weight: 800; margin-top: 6px; }
+
+    /* Contact */
+    .row-sb { display:flex; align-items:center; justify-content:space-between; gap: 16px; }
+    .btn-ghost { display:inline-block; padding: 8px 14px; border: 1px solid var(--light); color: var(--light); border-radius: 999px; font-size: 12px; font-weight: 800; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); background: var(--bg); margin-top: 80px; }
+    .footer-row { display:grid; gap: 16px; align-items:center; padding: 32px 0; }
+    @media (min-width: 640px) { .footer-row { grid-template-columns: 1fr auto; } }
+    .muted { color:#6b7280; font-size:12px; }
+    .inline-nav { display:flex; gap: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <a href="#home" class="brand" id="brand">
+        <div class="logo">HY</div>
+        <div>
+          <div style="font-weight:800; color: var(--deep2); font-size:13px; line-height:1;">HYPOKEIMENON</div>
+          <div style="color:#6b7280; font-size:12px; line-height:1.2;">히포케이메논</div>
+        </div>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <button data-nav="#home">HOME</button>
+        <button data-nav="#about">회사소개</button>
+        <button data-nav="#services">사업분야</button>
+        <button data-nav="#news">소식</button>
+        <button data-nav="#contact">안내</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img id="heroImg" alt="" referrerpolicy="no-referrer" />
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="container content">
+        <div class="inner">
+          <p style="margin-top: 24px; color: #d1d5db; max-width:640px;"></p>
+          <a href="#about" class="btn" style="margin-top: 24px;">회사소개 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="grid" style="gap: 24px; grid-template-columns: 1fr;">
+          <div>
+            <h2>히포케이메논</h2>
+            <p style="margin-top: 16px; color: var(--text-sub); font-size:14px;">
+              히포케이메논은 2021년 2월에 설립된 커머스 마케팅 전문 기업입니다. 모든 브랜드 속에 내재된 불변의 진정성을 찾아내어,
+              끊임없이 변화하는 미디어 환경에서도 그 본질이 빛나도록 창의적인 방식으로 표현합니다.
+            </p>
+            <p style="margin-top: 8px; color: var(--text-sub); font-size:14px;">
+              설립 1년 차에 매출 98억을 기록, 2년 차에는 180억을 달성했습니다.
+            </p>
+            <div style="margin-top: 16px; display:flex; flex-wrap:wrap; gap:8px;">
+              <a class="btn-ghost" href="http://wealthyinvestment.co.kr/" target="_blank" rel="noreferrer noopener">웰시투자그룹 ↗</a>
+              <a class="btn-ghost" href="https://tetherback.io/" target="_blank" rel="noreferrer noopener">테더백 ↗</a>
+              <a class="btn-ghost" href="https://cafe.naver.com/1djr58" target="_blank" rel="noreferrer noopener">가투법 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bubbles" aria-hidden="true">
+          <script>
+            (function(){
+              const root = document.currentScript.parentElement;
+              for (let i=0;i<40;i++) {
+                const d = document.createElement('div');
+                d.className = 'dot';
+                d.style.left = (12 + (i % 8) * 10) + '%';
+                d.style.top = (10 + Math.floor(i / 8) * 14) + '%';
+                root.appendChild(d);
+              }
+              const c1 = document.createElement('div');
+              c1.className = 'circle'; c1.style.left = '38%'; c1.style.top = '24%'; c1.style.width='96px'; c1.style.height='96px'; c1.style.background = 'var(--deep)'; c1.textContent = 'UP';
+              const c2 = document.createElement('div');
+              c2.className = 'circle'; c2.style.left = '62%'; c2.style.top = '12%'; c2.style.width='48px'; c2.style.height='48px'; c2.style.background = '#6B7A90'; c2.textContent = '🛡️';
+              const c3 = document.createElement('div');
+              c3.className = 'circle'; c3.style.left = '18%'; c3.style.top = '36%'; c3.style.width='40px'; c3.style.height='40px'; c3.style.background = '#9BB9F3'; c3.style.color = '#0A2540'; c3.textContent = '•';
+              const c4 = document.createElement('div');
+              c4.className = 'circle'; c4.style.left = '50%'; c4.style.top = '58%'; c4.style.width='48px'; c4.style.height='48px'; c4.style.background = '#FDBA74'; c4.textContent = '↔';
+              const c5 = document.createElement('div');
+              c5.className = 'circle'; c5.style.left = '70%'; c5.style.top = '50%'; c5.style.width='48px'; c5.style.height='48px'; c5.style.background = '#CBD5E1'; c5.style.color = '#1f2937'; c5.textContent = '●';
+              root.append(c1,c2,c3,c4,c5);
+            })();
+          </script>
+        </div>
+
+        <div class="gallery">
+          <h3 style="font-size:20px; font-weight:800;">전경 사진</h3>
+          <div class="grid grid-2" style="margin-top: 12px;">
+            <img alt="전경 1" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop'" src="https://drive.google.com/uc?export=view&id=1Y08QnyDvsqXOUMaZn7J8NqFcHEZLO4AG" />
+            <img alt="전경 2" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop'" src="https://drive.google.com/uc?export=view&id=1WwuGn2jMOpQ2KoSj-mylsYf5_IAEpuJz" />
+            <img alt="전경 3" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop'" src="https://drive.google.com/uc?export=view&id=1ZdbS20hQ7uUXC5vOlPvBX85BdJoamNeo" />
+            <img alt="전경 4" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop'" src="https://drive.google.com/uc?export=view&id=10rdg_TG-zcu7JphTAyUwOO7ab6YE7O4n" />
+          </div>
+          <p id="galleryWarn" style="display:none; margin-top:8px; color:#991B1B; background:#FFF1F2; border:1px solid #FECACA; padding:8px; border-radius:6px; font-size:12px;">일부 이미지가 로드되지 않았습니다. Google Drive 공유를 <b>링크가 있는 모든 사용자(보기)</b>로 설정했는지 확인해 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background: var(--bg-soft);">
+      <div class="container">
+        <h2>사업분야</h2>
+        <div class="grid grid-3" style="margin-top: 24px;">
+          <a class="card service" href="http://wealthyinvestment.co.kr/" target="_blank" rel="noreferrer noopener">
+            <div class="subtitle">차트 분석 거래 기반 투자 교육</div>
+            <div class="title">웰시투자그룹</div>
+            <p style="margin-top:8px;">비트코인 및 알트코인 차트 분석을 바탕으로 실전 트레이딩 능력을 키우는 교육 프로그램.</p>
+            <span style="margin-top: 12px; display:inline-block; color:#475569; text-decoration: underline; font-size:12px; font-weight:800;">이동하기 ↗</span>
+          </a>
+          <a class="card service" href="https://tetherback.io/" target="_blank" rel="noreferrer noopener">
+            <div class="subtitle">DEX/CEX 매매 수수료 자동 환급 플랫폼</div>
+            <div class="title">테더백</div>
+            <p style="margin-top:8px;">거래소 연동만으로 발생 수수료를 자동 계산·환급. 지갑 연결, 다계정 관리, 정산 리포트 제공.</p>
+            <span style="margin-top: 12px; display:inline-block; color:#475569; text-decoration: underline; font-size:12px; font-weight:800;">이동하기 ↗</span>
+          </a>
+          <a class="card service" href="https://cafe.naver.com/1djr58" target="_blank" rel="noreferrer noopener">
+            <div class="subtitle">브랜드 본질을 살리는 콘셉트/크리에이티브</div>
+            <div class="title">가투법</div>
+            <p style="margin-top:8px;">콘셉트 도출 → 콘텐츠 실험 → 전환 퍼널 최적화로 성장 설계.</p>
+            <span style="margin-top: 12px; display:inline-block; color:#475569; text-decoration: underline; font-size:12px; font-weight:800;">이동하기 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <h2>소식</h2>
+        <div class="grid grid-3" style="margin-top: 24px;">
+          <a class="card news-item" href="https://magazine.hankyung.com/business/article/202501067705b" target="_blank" rel="noreferrer noopener">
+            <div class="news-thumb" style="background-image:url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop')"></div>
+            <div style="padding: 12px;">
+              <div class="meta">2025-02-10</div>
+              <div class="title">테더백, 2025 한국소비자만족지수 1위</div>
+            </div>
+          </a>
+          <a class="card news-item" href="https://magazine.hankyung.com/business/article/202502104543b" target="_blank" rel="noreferrer noopener">
+            <div class="news-thumb" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop')"></div>
+            <div style="padding: 12px;">
+              <div class="meta">2025-02-20</div>
+              <div class="title">웰시투자그룹, 2025 한국소비자만족지수 1위</div>
+            </div>
+          </a>
+          <a class="card news-item" href="https://www.etnews.com/20240927000122" target="_blank" rel="noreferrer noopener">
+            <div class="news-thumb" style="background-image:url('https://images.unsplash.com/photo-1522071901873-411886a10004?q=80&w=1200&auto=format&fit=crop')"></div>
+            <div style="padding: 12px;">
+              <div class="meta">2024-09-27</div>
+              <div class="title">IBK 기업은행 동반자상 수상</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="background: var(--bg-soft);">
+      <div class="container">
+        <div class="card" style="padding: 24px;">
+          <div class="row-sb">
+            <h2>오시는 길</h2>
+            <a class="btn-ghost" href="https://map.naver.com/p/search/%ED%9E%88%ED%8F%AC%EC%BC%80%EC%9D%B4%EB%A9%94%EB%85%BC/place/1908105800" target="_blank" rel="noreferrer noopener">네이버 지도 ↗</a>
+          </div>
+          <div style="margin-top: 8px; color: var(--text-sub); font-size: 14px;">
+            서울특별시 마포구 월드컵북로2길 57, 4·5층 (동교동, 금화빌딩)<br />
+            지하철: 2호선 홍대입구역 2번 출구 1분
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <div style="display:flex; align-items:center; gap: 10px;">
+          <div class="logo" style="border-radius:8px;">HY</div>
+          <div style="font-weight:800;">HYPOKEIMENON</div>
+        </div>
+        <div class="muted" style="margin-top: 8px;">© <span id="year"></span> 히포케이메논. All rights reserved.</div>
+      </div>
+      <div class="inline-nav">
+        <a href="#home">HOME</a>
+        <a href="#about">회사소개</a>
+        <a href="#services">사업분야</a>
+        <a href="#news">소식</a>
+        <a href="#contact">안내</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('nav [data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.querySelector(btn.getAttribute('data-nav'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    (function(){
+      var HERO_FALLBACK = 'https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1600&auto=format&fit=crop';
+      var hero = document.getElementById('heroImg');
+      hero.referrerPolicy = 'no-referrer';
+      hero.src = 'https://drive.google.com/uc?export=view&id=1lM97utwPH3DzEccPRE3ywmj1MeVwi_lN';
+      hero.onerror = function(){ hero.onerror = null; hero.src = HERO_FALLBACK; };
+    })();
+    (function(){
+      var warn = document.getElementById('galleryWarn');
+      var images = document.querySelectorAll('.gallery img');
+      var errors = 0;
+      images.forEach(function(img){
+        img.addEventListener('error', function(){ errors++; if (errors >= 1) warn.style.display = 'block'; });
+      });
+    })();
+  </script>
+</body>
+</html>
